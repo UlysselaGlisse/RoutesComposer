@@ -1,5 +1,4 @@
 from collections import Counter
-from this import s
 
 from qgis.core import QgsFeatureRequest
 
