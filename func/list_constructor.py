@@ -277,8 +277,11 @@ class IDsBasket(QgsMapTool):
                         QgsFeatureRequest().setFilterExpression(
                             f'"{self.seg_id_column_name}" = {neighbor_id}'
                         )
-                    )
+                    ),
+                    None,
                 )
+                if neighbor_feature is None:
+                    continue
                 segment_length = neighbor_feature.geometry().length()
                 new_distance = current_distance + segment_length
                 if (
@@ -310,7 +313,10 @@ class IDsBasket(QgsMapTool):
         request = QgsFeatureRequest().setFilterExpression(
             f'"{self.seg_id_column_name}" = {segment_id}'
         )
-        current_feature = next(self.segments_layer.getFeatures(request))
+        current_feature = next(self.segments_layer.getFeatures(request), None)
+        if current_feature is None:
+            self.connectivity_cache[segment_id] = []
+            return []
         current_geom = current_feature.geometry()
 
         bbox = current_geom.boundingBox()
