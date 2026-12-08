@@ -547,6 +547,26 @@ und eine &apos;id&apos;-Spalte.&lt;br&gt;
 <context>
     <name>RoutesComposer</name>
     <message>
+        <location filename="../routes_composer.py" line="364"/>
+        <source>la contrainte « Unique » est cochée</source>
+        <translation>die Einschränkung „Eindeutig“ ist aktiviert</translation>
+    </message>
+    <message>
+        <location filename="../routes_composer.py" line="374"/>
+        <source>la politique « Quand les entités sont séparées » n&apos;est pas « Dupliquer la valeur »</source>
+        <translation>die Richtlinie „Beim Teilen von Objekten“ ist nicht „Wert duplizieren“</translation>
+    </message>
+    <message>
+        <location filename="../routes_composer.py" line="381"/>
+        <source>Champ « {field} » de la couche segments : {problems}. Les compositions ne seront pas mises à jour lors de la division d&apos;un segment. Corrigez-le dans Propriétés de la couche &gt; Formulaire d&apos;attributs.</source>
+        <translation>Feld „{field}“ der Segmentebene: {problems}. Die Kompositionen werden beim Teilen eines Segments nicht aktualisiert. Korrigieren Sie dies unter Layereigenschaften &gt; Attributformular.</translation>
+    </message>
+    <message>
+        <location filename="../routes_composer.py" line="391"/>
+        <source>Attention</source>
+        <translation>Warnung</translation>
+    </message>
+    <message>
         <location filename="." line="7103842"/>
         <source>Le champ &apos;id&apos; n&apos;a pas été trouvé dans la couche segments</source>
         <translation type="obsolete">Das Feld &apos;id&apos; wurde in der Schicht Segmente nicht gefunden</translation>

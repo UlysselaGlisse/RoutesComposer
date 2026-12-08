@@ -375,6 +375,26 @@
 <context>
     <name>RoutesComposer</name>
     <message>
+        <location filename="../routes_composer.py" line="364"/>
+        <source>la contrainte « Unique » est cochée</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../routes_composer.py" line="374"/>
+        <source>la politique « Quand les entités sont séparées » n&apos;est pas « Dupliquer la valeur »</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../routes_composer.py" line="381"/>
+        <source>Champ « {field} » de la couche segments : {problems}. Les compositions ne seront pas mises à jour lors de la division d&apos;un segment. Corrigez-le dans Propriétés de la couche &gt; Formulaire d&apos;attributs.</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../routes_composer.py" line="391"/>
+        <source>Attention</source>
+        <translation></translation>
+    </message>
+    <message>
         <location filename="../routes_composer.py" line="511"/>
         <source>Erreur</source>
         <translation>Erreur</translation>

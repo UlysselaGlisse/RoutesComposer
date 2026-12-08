@@ -637,6 +637,26 @@ und eine &apos;id&apos;-Spalte.&lt;br&gt;
 <context>
     <name>RoutesComposer</name>
     <message>
+        <location filename="../routes_composer.py" line="364"/>
+        <source>la contrainte « Unique » est cochée</source>
+        <translation>the &quot;Unique&quot; constraint is checked</translation>
+    </message>
+    <message>
+        <location filename="../routes_composer.py" line="374"/>
+        <source>la politique « Quand les entités sont séparées » n&apos;est pas « Dupliquer la valeur »</source>
+        <translation>the &quot;When splitting features&quot; policy is not &quot;Duplicate value&quot;</translation>
+    </message>
+    <message>
+        <location filename="../routes_composer.py" line="381"/>
+        <source>Champ « {field} » de la couche segments : {problems}. Les compositions ne seront pas mises à jour lors de la division d&apos;un segment. Corrigez-le dans Propriétés de la couche &gt; Formulaire d&apos;attributs.</source>
+        <translation>Field &quot;{field}&quot; of the segments layer: {problems}. Compositions will not be updated when a segment is split. Fix it in Layer Properties &gt; Attributes Form.</translation>
+    </message>
+    <message>
+        <location filename="../routes_composer.py" line="391"/>
+        <source>Attention</source>
+        <translation>Warning</translation>
+    </message>
+    <message>
         <location filename="../routes_composer.py" line="334"/>
         <source>Le suivi par RoutesComposer a démarré</source>
         <translation>RoutesComposer tracking has started</translation>

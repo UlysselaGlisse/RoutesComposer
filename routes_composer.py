@@ -1,7 +1,8 @@
 from typing import cast
 
-from qgis.core import Qgis, QgsProject, QgsVectorLayer
-from qgis.PyQt.QtCore import QObject, QSettings, QTranslator
+from qgis.core import Qgis, QgsFieldConstraints, QgsProject, QgsVectorLayer
+from qgis.PyQt.QtCore import QCoreApplication, QObject, QSettings, QTranslator
+from qgis.PyQt.QtWidgets import QMessageBox
 from qgis.utils import iface
 
 from .func.attributes import AttributeLinker
@@ -84,12 +85,12 @@ class RoutesComposer(QObject):
 
         new_feature = self.segments_layer.getFeature(fid)
         if not new_feature.isValid():
+            log(f"New feature {fid} is not valid - aborting", level="WARNING")
             return
 
-        segment_id = safe_int_from_qvariant(
-            new_feature.attributes()[self.id_column_index]
-        )
-        if segment_id is None:
+        segment_id = safe_int_from_qvariant(raw_id)
+        if not segment_id:
+            log(f"New feature {fid} has no valid id - aborting", level="WARNING")
             return
 
         if self.split.has_duplicate_segment_id(segment_id):
@@ -345,9 +346,57 @@ class RoutesComposer(QObject):
 
         self.segments_layer.reload()
 
+    def check_segments_id_field_config(self):
+        """Avertit si la config du champ id empêche la détection des segments divisés.
+
+        La détection repose sur la duplication de l'id lors de la division :
+        une contrainte d'unicité ou une politique de division autre que
+        « Dupliquer la valeur » fait attribuer un nouvel id au nouveau segment.
+        """
+        if self.segments_layer is None or self.id_column_index == -1:
+            return
+
+        problems = []
+
+        constraints = self.segments_layer.fieldConstraints(self.id_column_index)
+        if constraints & QgsFieldConstraints.Constraint.ConstraintUnique:
+            problems.append(
+                QCoreApplication.translate(
+                    "RoutesComposer", "la contrainte « Unique » est cochée"
+                )
+            )
+
+        field = self.segments_layer.fields()[self.id_column_index]
+        if hasattr(field, "splitPolicy") and hasattr(Qgis, "FieldDomainSplitPolicy"):
+            if field.splitPolicy() != Qgis.FieldDomainSplitPolicy.Duplicate:
+                problems.append(
+                    QCoreApplication.translate(
+                        "RoutesComposer",
+                        "la politique « Quand les entités sont séparées » "
+                        "n'est pas « Dupliquer la valeur »"
+                    )
+                )
+
+        if problems:
+            message = QCoreApplication.translate(
+                "RoutesComposer",
+                "Champ « {field} » de la couche segments : {problems}. "
+                "Les compositions ne seront pas mises à jour lors de la division "
+                "d'un segment. Corrigez-le dans Propriétés de la couche > "
+                "Formulaire d'attributs."
+            ).format(field=self.seg_id_column_name, problems=" ; ".join(problems))
+            log(message, level="WARNING")
+            QMessageBox.warning(
+                iface.mainWindow(),
+                QCoreApplication.translate("RoutesComposer", "Attention"),
+                message,
+            )
+
     def connect_routes_composer(self):
         try:
             if self.segments_layer is not None and self.compositions_layer is not None:
+                self.check_segments_id_field_config()
+
                 if not self.seg_feature_added_connected:
                     self.segments_layer.featureAdded.connect(
                         self.feature_added_on_segments
